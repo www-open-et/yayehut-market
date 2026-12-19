@@ -63,6 +63,16 @@
         update();
     });
     update();
+    const storeQuery = document.querySelector('#store-query');
+    storeQuery?.addEventListener('input', () => {
+        const query = storeQuery.value.trim().toLocaleLowerCase();
+        let found = 0;
+        document.querySelectorAll('[data-store-name]').forEach((store) => {
+            store.hidden = !store.dataset.storeName.toLocaleLowerCase().includes(query);
+            if (!store.hidden) found++;
+        });
+        document.querySelector('#store-count').textContent = `${found} stores found`;
+    });
     const section = document.querySelector('.listings');
     if (!section) return;
     const grid = document.querySelector('#jobs');
@@ -111,7 +121,7 @@
             update(grid);
             return;
         }
-        count.textContent = 'Searching the local snapshot…';
+        count.textContent = 'Searching listings…';
         try {
             if (!data) {
                 const response = await fetch(`${root}search-index.json`);
