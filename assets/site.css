@@ -90,12 +90,97 @@
     color: #ef4444;
 }
 .detail-gallery {
-    display: grid;
-    gap: 16px;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    border-radius: 12px;
+    background: #f3f4f6;
 }
 .detail-gallery img {
-    max-height: 600px;
-    background: #f3f4f6;
+    flex: 0 0 100%;
+    width: 100%;
+    min-width: 0;
+    height: clamp(260px, 60vh, 600px);
+    object-fit: contain;
+    scroll-snap-align: start;
+}
+.gallery-controls,
+.gallery-thumbnails {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+.gallery-controls {
+    justify-content: center;
+}
+.gallery-controls button {
+    width: 44px;
+    height: 44px;
+    border: 1px solid #d1d5db;
+    border-radius: 50%;
+    background: white;
+}
+.gallery-controls button:disabled {
+    opacity: 0.35;
+}
+.gallery-thumbnails {
+    overflow-x: auto;
+    padding: 3px;
+}
+.gallery-thumbnails button {
+    flex: 0 0 64px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.gallery-thumbnails button[aria-pressed='true'] {
+    border-color: #111827;
+}
+.gallery-thumbnails img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+}
+.category-tree {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px;
+}
+.category-tree > .category-node {
+    flex: 0 1 240px;
+}
+.category-node {
+    min-width: 0;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    background: white;
+}
+.category-node summary,
+.category-node > a {
+    display: block;
+    padding: 12px;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+}
+.category-node summary::after {
+    content: ' +';
+    float: right;
+}
+.category-node[open] > summary::after {
+    content: ' −';
+}
+.category-children {
+    display: grid;
+    gap: 8px;
+    padding: 0 12px 12px;
+}
+.category-children > a {
+    font-size: 13px;
+    text-decoration: underline;
 }
 @media (max-width: 639px) {
     [data-listing-view='list'] .card-panel {

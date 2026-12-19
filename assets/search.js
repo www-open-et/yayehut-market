@@ -63,6 +63,46 @@
         update();
     });
     update();
+    document.querySelectorAll('[data-gallery]').forEach((gallery) => {
+        const track = gallery.querySelector('.detail-gallery');
+        const photos = [...track.children];
+        if (photos.length < 2) return;
+        const previous = gallery.querySelector('[data-gallery-prev]');
+        const next = gallery.querySelector('[data-gallery-next]');
+        const thumbnails = [...gallery.querySelectorAll('[data-gallery-index]')];
+        let index = 0;
+        const show = (value) => {
+            const target = Math.max(0, Math.min(photos.length - 1, value));
+            track.scrollTo({ left: target * track.clientWidth, behavior: 'instant' });
+            sync();
+        };
+        const sync = () => {
+            index = Math.round(track.scrollLeft / track.clientWidth);
+            previous.disabled = index === 0;
+            next.disabled = index === photos.length - 1;
+            gallery.querySelector('[data-gallery-status]').textContent = `${index + 1} / ${photos.length}`;
+            thumbnails.forEach((button, n) => button.setAttribute('aria-pressed', String(n === index)));
+        };
+        previous.addEventListener('click', () => show(index - 1));
+        next.addEventListener('click', () => show(index + 1));
+        thumbnails.forEach((button, n) => button.addEventListener('click', () => show(n)));
+        track.addEventListener('scroll', sync, { passive: true });
+        track.addEventListener('keydown', (event) => {
+            if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+            event.preventDefault();
+            show(
+                event.key === 'Home'
+                    ? 0
+                    : event.key === 'End'
+                      ? photos.length - 1
+                      : index + (event.key === 'ArrowRight' ? 1 : -1),
+            );
+        });
+        new ResizeObserver(() => show(index)).observe(track);
+        gallery.querySelector('.gallery-controls').hidden = false;
+        gallery.querySelector('.gallery-thumbnails').hidden = false;
+        sync();
+    });
     const storeQuery = document.querySelector('#store-query');
     storeQuery?.addEventListener('input', () => {
         const query = storeQuery.value.trim().toLocaleLowerCase();
@@ -132,7 +172,10 @@
             const terms = query.split(/\s+/);
             const matches = data.filter(
                 (job) =>
-                    (!section.dataset.category || job.category_slug === section.dataset.category) &&
+                    (!section.dataset.category ||
+                        (section.dataset.categorySlugs || section.dataset.category)
+                            .split(',')
+                            .includes(job.category_slug)) &&
                     terms.every((term) =>
                         `${job.title} ${job.category} ${job.location} ${job.description}`
                             .toLocaleLowerCase()
