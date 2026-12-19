@@ -7,9 +7,9 @@
   "base_url": "https://www-open-et.github.io/yayehut-market/",
   "read_only": true,
   "total": 6842,
-  "generated_at": "2026-12-19T19:37:58.502885822Z",
-  "snapshot_id": "05bab7035ada824cb8a2a795fd73b33a339508ff1205db757e3db678a3040afd",
+  "generated_at": "2026-12-19T22:44:55.363301885Z",
+  "snapshot_id": "bc0d93d0c77b6ecab1196c23d98cc94225019ea107882baf63eacd754ee01992",
   "data_url": "https://www-open-et.github.io/yayehut-market/data.json",
   "tenants_url": "https://www-open-et.github.io/yayehut-market/tenants.json",
-  "data_sha256": "01e01df98a67e80a60e2d38f0e66940ac21e8ba1984087db9aad1edc7339b3bb"
+  "data_sha256": "3c1af295abffbea925185b56a3e0effc60be91bb84611ea860668f99d9e009ac"
 }

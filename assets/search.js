@@ -69,8 +69,34 @@
         if (photos.length < 2) return;
         const previous = gallery.querySelector('[data-gallery-prev]');
         const next = gallery.querySelector('[data-gallery-next]');
+        const play = gallery.querySelector('[data-gallery-play]');
+        const status = gallery.querySelector('[data-gallery-status]');
         const thumbnails = [...gallery.querySelectorAll('[data-gallery-index]')];
         let index = 0;
+        let timer;
+        const pause = () => {
+            clearInterval(timer);
+            timer = undefined;
+            if (play) {
+                play.textContent = 'Play slideshow';
+                play.setAttribute('aria-pressed', 'false');
+            }
+            status.setAttribute('aria-live', 'polite');
+        };
+        play?.addEventListener('click', () => {
+            if (timer) return pause();
+            play.textContent = 'Pause slideshow';
+            play.setAttribute('aria-pressed', 'true');
+            status.setAttribute('aria-live', 'off');
+            timer = setInterval(() => show((index + 1) % photos.length), 4000);
+        });
+        gallery.addEventListener('pointerdown', (event) => {
+            if (!event.target.closest('[data-gallery-play]')) pause();
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) pause();
+        });
+        window.addEventListener('pagehide', pause);
         const show = (value) => {
             const target = Math.max(0, Math.min(photos.length - 1, value));
             track.scrollTo({ left: target * track.clientWidth, behavior: 'instant' });
@@ -83,13 +109,18 @@
             gallery.querySelector('[data-gallery-status]').textContent = `${index + 1} / ${photos.length}`;
             thumbnails.forEach((button, n) => button.setAttribute('aria-pressed', String(n === index)));
         };
-        previous.addEventListener('click', () => show(index - 1));
-        next.addEventListener('click', () => show(index + 1));
-        thumbnails.forEach((button, n) => button.addEventListener('click', () => show(n)));
+        const navigate = (value) => {
+            pause();
+            show(value);
+        };
+        previous.addEventListener('click', () => navigate(index - 1));
+        next.addEventListener('click', () => navigate(index + 1));
+        thumbnails.forEach((button, n) => button.addEventListener('click', () => navigate(n)));
         track.addEventListener('scroll', sync, { passive: true });
         track.addEventListener('keydown', (event) => {
             if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
             event.preventDefault();
+            pause();
             show(
                 event.key === 'Home'
                     ? 0
@@ -154,7 +185,7 @@
         const current = ++revision;
         const query = input.value.trim().toLocaleLowerCase();
         document.querySelector('#empty').hidden = true;
-        if (!query && sort.value === 'newest') {
+        if (!query && sort.value === sort.options[0].value) {
             grid.innerHTML = initial;
             count.textContent = initialCount;
             document.querySelector('#pagination').hidden = false;
@@ -182,6 +213,7 @@
                             .includes(term),
                     ),
             );
+            if (sort.value === 'newest') matches.sort((a, b) => b.created_at.localeCompare(a.created_at));
             if (sort.value === 'oldest') matches.sort((a, b) => a.created_at.localeCompare(b.created_at));
             if (sort.value === 'price_asc') matches.sort((a, b) => a.price - b.price);
             if (sort.value === 'price_desc') matches.sort((a, b) => b.price - a.price);
