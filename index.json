@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "site": "yayehut-market",
+  "scope": "marketplace",
+  "tenant_id": null,
+  "source": "https://shop.yayehut.com",
+  "base_url": "https://www-open-et.github.io/yayehut-market/",
+  "read_only": true,
+  "total": 6842,
+  "generated_at": "2026-12-19T16:47:46.777108577Z",
+  "snapshot_id": "cf442de98103d26d6142c88bf946b06e679fb98cd1a5ed81a48e2939498e7240",
+  "data_url": "https://www-open-et.github.io/yayehut-market/data.json",
+  "data_sha256": "fffa14293f04ec11459b14d664f066f4e754fa38664687d5baf5e6621faf4809"
+}

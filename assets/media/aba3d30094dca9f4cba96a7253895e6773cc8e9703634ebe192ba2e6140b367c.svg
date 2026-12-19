@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 357.75 126.4">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #da2128;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <rect class="cls-1" x="160.98" y="91.84" width="35.73" height="34.56"/>
+    <rect class="cls-1" x="160.98" y="45.86" width="35.73" height="34.56"/>
+    <polygon class="cls-1" points="88.71 91.84 102.76 126.4 137.21 126.4 123.15 91.84 88.71 91.84"/>
+    <polygon class="cls-1" points="118.49 80.36 104.49 45.92 70.04 45.92 84.05 80.36 118.49 80.36"/>
+    <polygon class="cls-1" points="14.05 91.84 0 126.4 34.44 126.4 48.48 91.84 14.05 91.84"/>
+    <polygon class="cls-1" points="53.15 80.36 67.15 45.92 32.72 45.92 18.72 80.36 53.15 80.36"/>
+    <path class="cls-1" d="M225.33,91.84v34.44h92.78c20.21,0,36.91-14.99,39.64-34.44h-132.42Z"/>
+    <path class="cls-1" d="M318.11,45.92h-97.56c2.73,19.46,19.43,34.44,39.64,34.44h97.56c-2.73-19.46-19.43-34.44-39.64-34.44"/>
+    <polygon class="cls-1" points="51.38 0 37.38 34.44 352.97 34.44 352.97 0 51.38 0"/>
+  </g>
+</svg>

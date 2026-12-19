@@ -1,0 +1,104 @@
+[hidden] {
+    display: none !important;
+}
+.marketplace-hero {
+    border-radius: 2rem;
+    background: radial-gradient(ellipse at top right, #1e3a5f 0, #020617 65%);
+}
+.marketplace-badge {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #ffffff30;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: #ffffff0d;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+.marketplace-summary {
+    padding: 2rem;
+    border: 1px solid #ffffff20;
+    border-radius: 1.5rem;
+    background: #ffffff08;
+}
+.skip:not(:focus) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+}
+.skip:focus {
+    display: block;
+    padding: 10px;
+}
+.snapshot-footer {
+    border-top: 1px solid #e5e7eb;
+    line-height: 1.8;
+}
+.snapshot-footer a {
+    text-decoration: underline;
+}
+#mobile-menu {
+    padding-bottom: 16px;
+}
+#mobile-menu a {
+    display: block;
+    padding: 8px 0;
+    font-size: 14px;
+}
+.list-description {
+    display: none;
+}
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    align-items: center;
+    padding-top: 24px;
+    font-size: 14px;
+}
+.pagination a {
+    background: white;
+    border: 1px solid #d1d5db;
+    padding: 8px 16px;
+    border-radius: 8px;
+}
+[data-listing-view='list'] {
+    grid-template-columns: minmax(0, 1fr);
+}
+[data-listing-view='list'] .card-panel {
+    display: grid;
+    grid-template-columns: 10rem minmax(0, 1fr);
+}
+[data-listing-view='list'] .card-image {
+    aspect-ratio: auto;
+    min-height: 7rem;
+}
+[data-listing-view='list'] .card-copy {
+    padding-right: 40px;
+}
+[data-listing-view='list'] h3 {
+    white-space: normal;
+    font-size: 16px;
+}
+[data-listing-view='list'] .list-description {
+    display: -webkit-box;
+}
+.save-button[aria-pressed='true'] svg {
+    fill: #ef4444;
+    color: #ef4444;
+}
+.detail-gallery {
+    display: grid;
+    gap: 16px;
+}
+.detail-gallery img {
+    max-height: 600px;
+    background: #f3f4f6;
+}
+@media (max-width: 639px) {
+    [data-listing-view='list'] .card-panel {
+        grid-template-columns: 7rem minmax(0, 1fr);
+    }
+}
