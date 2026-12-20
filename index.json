@@ -4,12 +4,12 @@
   "scope": "marketplace",
   "tenant_id": null,
   "source": "https://shop.yayehut.com",
-  "base_url": "https://www-open-et.github.io/yayehut-market/",
+  "base_url": "https://yayehut.com/",
   "read_only": true,
   "total": 6842,
-  "generated_at": "2026-12-19T22:44:55.363301885Z",
-  "snapshot_id": "bc0d93d0c77b6ecab1196c23d98cc94225019ea107882baf63eacd754ee01992",
-  "data_url": "https://www-open-et.github.io/yayehut-market/data.json",
-  "tenants_url": "https://www-open-et.github.io/yayehut-market/tenants.json",
-  "data_sha256": "3c1af295abffbea925185b56a3e0effc60be91bb84611ea860668f99d9e009ac"
+  "generated_at": "2026-12-20T17:20:40.805618234Z",
+  "snapshot_id": "364ddad9e10807dc493f1ae0eb139f427fdf87f2e3dab7f88f9028626302eb27",
+  "data_url": "https://yayehut.com/data.json",
+  "tenants_url": "https://yayehut.com/tenants.json",
+  "data_sha256": "5b4ad9c6bcbe0cef1ef42e9a7f7578d9423373317b5d493bb06d5fbdbb2238fc"
 }

@@ -1,0 +1,19 @@
+# Yayehut Market
+
+> Buy and sell around you without the marketplace noise.
+
+Public listings and articles. Availability and prices may change; use the live marketplace for account actions and seller contact.
+
+## Browse
+
+- [Home](https://yayehut.com/)
+- [Listings](https://yayehut.com/listings/)
+- [Articles](https://yayehut.com/articles/)
+- [Live marketplace](https://shop.yayehut.com)
+
+## Structured data
+
+- [Sitemap](https://yayehut.com/sitemap.xml): All indexable public pages.
+- [Listing catalog](https://yayehut.com/search-index.json): Listing records with stable IDs.
+- [Categories](https://yayehut.com/categories.json): Category hierarchy.
+- [Stores](https://yayehut.com/stores/): Store directory. Each store's index.json references listing IDs; listing records carry tenant_id.
