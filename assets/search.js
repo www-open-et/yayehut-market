@@ -21,7 +21,7 @@
             const minutes = Math.floor((Date.now() - date.getTime()) / 60000);
             const hours = Math.floor(minutes / 60);
             const days = Math.floor(hours / 24);
-            const formatted = new Intl.DateTimeFormat('en-US', {
+            const formatted = new Intl.DateTimeFormat(undefined, {
                 month: 'short',
                 day: 'numeric',
                 year: 'numeric',
@@ -40,13 +40,9 @@
         });
         scope.querySelectorAll('[data-amount]').forEach((node) => {
             const price = Number(node.dataset.price);
-            const currency = node.dataset.currency || 'ETB';
-            node.textContent =
-                price <= 0
-                    ? '---'
-                    : currency === 'ETB'
-                      ? `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 }).format(price)} birr`
-                      : `${price} ${currency}`;
+            const currency = node.dataset.currency || '';
+            const amount = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(price);
+            node.textContent = price <= 0 ? '---' : `${amount} ${currency}`.trim();
         });
     }
     document.addEventListener('click', (event) => {

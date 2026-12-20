@@ -1,3 +1,15 @@
+:root {
+    --color-primary: #000000;
+    --color-primary-hover: #000000;
+    --color-primary-light: #d9d9d9;
+    --color-secondary: #334155;
+    --color-accent: #2563eb;
+    --color-page: #f9fafb;
+    --color-surface: #ffffff;
+    --color-text: #111827;
+    --color-muted-text: #6b7280;
+    --radius-theme: 0.75rem;
+}
 [hidden] {
     display: none !important;
 }
